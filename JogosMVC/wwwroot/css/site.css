@@ -1,0 +1,413 @@
+/* ==========================================================================
+   JogosMVC - Tema Pixel Art / Arcade Equilibrado
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap');
+
+:root {
+  --bg-space: #0f0e17;
+  --bg-panel: #1a1829;
+  --bg-panel-alt: #242138;
+  --bg-input: #0b0a12;
+
+  --pixel-border: #e2e8f0;
+  --pixel-shadow: #050408;
+
+  --neon-yellow: #ffbe0b;
+  --neon-pink: #ff006e;
+  --neon-cyan: #00f5d4;
+  --neon-green: #38b000;
+  --neon-purple: #7b2cbf;
+
+  --text-main: #f8fafc;
+  --text-dim: #94a3b8;
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+html,
+body {
+  background-color: var(--bg-space);
+  color: var(--text-main);
+  font-family: 'Silkscreen', monospace;
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Fundo quadriculado discreto */
+body {
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Títulos */
+h1, h2, h3 {
+  font-family: 'Press Start 2P', monospace;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: 1.15rem;
+  color: var(--neon-yellow);
+  text-shadow: 2px 2px 0 var(--neon-pink);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--neon-cyan);
+  display: inline-block;
+}
+
+h2, h3 {
+  font-size: 0.9rem;
+  color: var(--neon-cyan);
+  text-shadow: 2px 2px 0 #000;
+}
+
+hr {
+  border-color: #334155;
+  opacity: 1;
+}
+
+/* Navbar compacta e perfeitamente alinhada */
+.navbar {
+  background-color: var(--bg-panel) !important;
+  border-bottom: 3px solid var(--pixel-border) !important;
+  box-shadow: 0 4px 0 var(--pixel-shadow);
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.navbar-brand {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.82rem;
+  color: var(--neon-yellow) !important;
+  text-shadow: 2px 2px 0 var(--neon-pink);
+  padding: 0.25rem 0;
+  margin-right: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.navbar-brand::before {
+  content: "👾 ";
+  margin-right: 0.35rem;
+}
+
+.navbar-nav .nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  font-family: 'Silkscreen', monospace;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text-main) !important;
+  padding: 0.4rem 0.75rem !important;
+  border: 2px solid transparent;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--neon-yellow) !important;
+  background-color: var(--bg-panel-alt);
+  border-color: var(--neon-yellow);
+}
+
+/* Badge do usuário logado na navbar (alinhado com os nav-links) */
+.navbar-user-badge {
+  font-family: 'Silkscreen', monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--neon-cyan);
+  background-color: var(--bg-input);
+  border: 2px solid #334155;
+  padding: 0.38rem 0.7rem;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.nav-link-logout {
+  color: #ff6b9d !important;
+  border: 2px solid rgba(255, 0, 110, 0.4);
+}
+
+.nav-link-logout:hover {
+  background-color: var(--neon-pink) !important;
+  color: #fff !important;
+  border-color: #fbcfe8 !important;
+}
+
+.navbar-toggler {
+  border: 2px solid var(--pixel-border);
+  background-color: var(--bg-panel-alt);
+}
+
+/* Painéis / Cards / Formulários */
+.card,
+.bg-white,
+.bg-light,
+form {
+  background-color: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  border: 3px solid var(--pixel-border) !important;
+  box-shadow: 5px 5px 0 var(--pixel-shadow);
+  padding: 1.25rem;
+}
+
+.card form,
+td form,
+.d-inline {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0;
+}
+
+/* Labels e Inputs proporcionais */
+label,
+.form-label,
+.control-label {
+  font-family: 'Silkscreen', monospace;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--neon-cyan);
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.form-control,
+.form-select,
+textarea.form-control {
+  background-color: var(--bg-input) !important;
+  color: var(--text-main) !important;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.92rem;
+  border: 2px solid #475569 !important;
+  box-shadow: inset 2px 2px 0 #000;
+  padding: 0.5rem 0.7rem;
+  height: auto;
+}
+
+.form-control::placeholder {
+  color: #64748b;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--bg-panel-alt) !important;
+  color: #fff !important;
+  border-color: var(--neon-yellow) !important;
+  box-shadow: inset 2px 2px 0 #000, 0 0 0 2px rgba(255, 190, 11, 0.3) !important;
+  outline: none;
+}
+
+.form-text {
+  color: var(--text-dim);
+  font-size: 0.78rem;
+}
+
+/* Validação */
+.text-danger,
+.field-validation-error,
+.validation-summary-errors {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.78rem;
+  color: #ff6b9d !important;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* Botões no tamanho normal, com clique pixelado */
+.btn {
+  font-family: 'Silkscreen', monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  padding: 0.48rem 0.9rem;
+  border: 2px solid var(--pixel-border) !important;
+  box-shadow: 3px 3px 0 #000;
+  line-height: 1.2;
+}
+
+.btn-sm {
+  font-size: 0.75rem;
+  padding: 0.32rem 0.6rem;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #000;
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.btn-primary,
+.btn-outline-primary {
+  background-color: var(--neon-green) !important;
+  color: #050408 !important;
+  border-color: #bbf7d0 !important;
+}
+
+.btn-primary:hover,
+.btn-outline-primary:hover {
+  background-color: #4ade80 !important;
+  color: #000 !important;
+}
+
+.btn-secondary,
+.btn-outline-secondary {
+  background-color: var(--bg-panel-alt) !important;
+  color: var(--text-main) !important;
+  border-color: #64748b !important;
+}
+
+.btn-secondary:hover,
+.btn-outline-secondary:hover {
+  background-color: #312d4b !important;
+  color: var(--neon-yellow) !important;
+  border-color: var(--neon-yellow) !important;
+}
+
+.btn-info,
+.btn-outline-info {
+  background-color: var(--neon-cyan) !important;
+  color: #050408 !important;
+  border-color: #cffafe !important;
+}
+
+.btn-warning,
+.btn-outline-warning {
+  background-color: var(--neon-yellow) !important;
+  color: #050408 !important;
+  border-color: #fef08a !important;
+}
+
+.btn-danger,
+.btn-outline-danger {
+  background-color: var(--neon-pink) !important;
+  color: #fff !important;
+  border-color: #fbcfe8 !important;
+}
+
+/* ==========================================================================
+   Tabelas bem separadas, espaçadas e estilizadas (com ou sem .table)
+   ========================================================================== */
+table,
+.table {
+  width: 100%;
+  border-collapse: collapse !important;
+  background-color: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  --bs-table-bg: var(--bg-panel);
+  --bs-table-color: var(--text-main);
+  --bs-table-border-color: #334155;
+  --bs-table-striped-bg: #1f1c31;
+  --bs-table-hover-bg: #292542;
+  border: 3px solid var(--pixel-border) !important;
+  box-shadow: 5px 5px 0 var(--pixel-shadow);
+  margin-top: 0.75rem;
+  font-size: 0.92rem;
+}
+
+table thead th,
+.table thead th {
+  font-family: 'Silkscreen', monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  background-color: var(--neon-purple) !important;
+  color: var(--neon-yellow) !important;
+  border: 2px solid #4c1d95 !important;
+  border-bottom: 3px solid var(--pixel-border) !important;
+  padding: 0.75rem 1rem !important;
+  letter-spacing: 0.5px;
+}
+
+table tbody td,
+.table tbody td {
+  vertical-align: middle;
+  padding: 0.75rem 1rem !important;
+  border: 2px solid #2e2a47 !important;
+}
+
+table tbody tr:hover,
+.table tbody tr:hover {
+  background-color: #292542 !important;
+}
+
+/* Badges da tabela de jogos */
+.badge-id {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.72rem;
+  color: var(--neon-yellow);
+}
+
+.badge-plataforma {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  background-color: var(--bg-input);
+  color: var(--neon-cyan);
+  border: 2px solid var(--neon-cyan);
+}
+
+/* Definition lists (Details / Delete) */
+dl.row {
+  background-color: var(--bg-panel);
+  border: 3px solid var(--pixel-border);
+  box-shadow: 5px 5px 0 var(--pixel-shadow);
+  padding: 1.25rem;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+dl.row dt {
+  color: var(--neon-cyan);
+  font-weight: 700;
+}
+
+dl.row dd {
+  color: var(--text-main);
+}
+
+/* Alertas */
+.alert {
+  border: 3px solid var(--pixel-border);
+  box-shadow: 4px 4px 0 var(--pixel-shadow);
+  font-size: 0.88rem;
+}
+
+/* Links e Footer */
+a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--neon-yellow);
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: var(--bg-panel);
+  border-top: 3px solid var(--pixel-border) !important;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  padding: 0.65rem 0;
+}

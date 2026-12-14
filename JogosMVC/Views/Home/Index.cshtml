@@ -1,0 +1,35 @@
+@model IEnumerable<JogosMVC.Models.Jogo>
+
+@{
+    ViewData["Title"] = "Vitrine de Jogos";
+}
+
+<h1>Jogos Cadastrados</h1>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+        <thead>
+            <tr>
+                <th style="width: 90px;">ID</th>
+                <th>Nome do Jogo</th>
+                <th style="width: 220px;">Plataforma</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var jogo in Model)
+            {
+                <tr>
+                    <td><span class="badge-id">#@jogo.Id</span></td>
+                    <td class="fw-bold">@jogo.Nome</td>
+                    <td><span class="badge-plataforma">@jogo.Plataforma</span></td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="3" class="text-center text-muted py-4">Nenhum jogo cadastrado na vitrine ainda.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
